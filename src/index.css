@@ -1,0 +1,138 @@
+/* ============================================================
+   index.css  –  EcoTrack Global Design System
+   Place in: src/index.css
+   Import in: src/main.jsx  →  import "./index.css"
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ──────────────────────────────────────── */
+:root {
+  --eco-bg:           #0b1a0f;
+  --eco-surface:      #111f15;
+  --eco-surface2:     #162b1c;
+  --eco-border:       #1e3d27;
+  --eco-green:        #4ade80;
+  --eco-green-dim:    #22c55e;
+  --eco-green-muted:  #166534;
+  --eco-amber:        #fbbf24;
+  --eco-text:         #e2e8f0;
+  --eco-muted:        #64748b;
+  --eco-font-display: 'Syne', sans-serif;
+  --eco-font-body:    'DM Sans', sans-serif;
+}
+
+/* ── Base ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html  { scroll-behavior: smooth; }
+body  {
+  background:  var(--eco-bg);
+  color:       var(--eco-text);
+  font-family: var(--eco-font-body);
+  font-size:   15px;           /* slightly smaller base */
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+input, textarea, button, select { font-family: inherit; font-size: inherit; }
+
+/* ── App shell ──────────────────────────────────────────── */
+.eco-app  { display: flex; flex-direction: column; min-height: 100vh; }
+.eco-main { flex: 1; }
+
+/* ── Placeholder pages ──────────────────────────────────── */
+.eco-placeholder       { min-height: 80vh; display: flex; align-items: center; justify-content: center; background: var(--eco-bg); padding: 16px; }
+.eco-placeholder-inner { text-align: center; padding: 36px 24px; border: 1px dashed var(--eco-border); border-radius: 16px; max-width: 360px; width: 100%; }
+.eco-placeholder-icon  { font-size: 40px; display: block; margin-bottom: 14px; }
+.eco-placeholder-inner h2 { font-family: var(--eco-font-display); font-size: 20px; color: var(--eco-green); margin-bottom: 8px; }
+.eco-placeholder-inner p  { color: var(--eco-muted); font-size: 13px; line-height: 1.7; }
+.eco-placeholder-inner code { background: var(--eco-surface2); color: var(--eco-green); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+.eco-back-btn { display: inline-block; margin-top: 18px; padding: 10px 22px; background: var(--eco-green); color: var(--eco-bg); border-radius: 24px; font-weight: 700; text-decoration: none; font-family: var(--eco-font-display); font-size: 13px; }
+
+/* ── Shared section wrapper ─────────────────────────────── */
+.eco-section { max-width: 1100px; margin: 0 auto; padding: 60px 16px; }
+@media (min-width: 640px) { .eco-section { padding: 80px 24px; } }
+
+/* ── Shared card ────────────────────────────────────────── */
+.eco-card { background: var(--eco-surface); border: 1px solid var(--eco-border); border-radius: 14px; padding: 20px 16px; transition: border-color 0.2s, transform 0.2s; }
+@media (min-width: 640px) { .eco-card { padding: 28px; } }
+.eco-card:hover { border-color: var(--eco-green-muted); transform: translateY(-2px); }
+
+/* ── Shared buttons ─────────────────────────────────────── */
+.eco-btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px;
+  background: var(--eco-green); color: var(--eco-bg);
+  border: none; border-radius: 40px;
+  font-family: var(--eco-font-display); font-size: 14px; font-weight: 700;
+  cursor: pointer; text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+.eco-btn-primary:hover { background: #86efac; transform: translateY(-1px); }
+
+.eco-btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 24px;
+  background: transparent; color: var(--eco-green);
+  border: 1.5px solid var(--eco-green); border-radius: 40px;
+  font-family: var(--eco-font-display); font-size: 14px; font-weight: 700;
+  cursor: pointer; text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.eco-btn-outline:hover { background: var(--eco-green); color: var(--eco-bg); transform: translateY(-1px); }
+
+/* ── Section headings ───────────────────────────────────── */
+.eco-eyebrow {
+  font-family: var(--eco-font-display); font-size: 10px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--eco-green);
+  margin-bottom: 8px; display: block;
+}
+.eco-heading {
+  font-family: var(--eco-font-display);
+  font-size: clamp(24px, 5vw, 40px);   /* smaller max than before */
+  font-weight: 800; color: var(--eco-text); line-height: 1.15;
+}
+.eco-heading span { color: var(--eco-green); }
+
+/* ── Divider ────────────────────────────────────────────── */
+.eco-divider { border: none; border-top: 1px solid var(--eco-border); margin: 0; }
+
+/* ── Animations ─────────────────────────────────────────── */
+@keyframes ecoFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.eco-fade-up { animation: ecoFadeUp 0.55s ease both; }
+.eco-fade-up:nth-child(1) { animation-delay: 0.05s; }
+.eco-fade-up:nth-child(2) { animation-delay: 0.12s; }
+.eco-fade-up:nth-child(3) { animation-delay: 0.20s; }
+.eco-fade-up:nth-child(4) { animation-delay: 0.28s; }
+.eco-fade-up:nth-child(5) { animation-delay: 0.36s; }
+
+@keyframes ecoPulse {
+  0%, 100% { text-shadow: 0 0 0px var(--eco-green); }
+  50%       { text-shadow: 0 0 10px var(--eco-green); }
+}
+.eco-stat-num {
+  font-family: var(--eco-font-display);
+  font-size: clamp(26px, 5vw, 34px);   /* smaller stat numbers on mobile */
+  font-weight: 800; color: var(--eco-green);
+  animation: ecoPulse 3s ease-in-out infinite;
+}
+
+/* ── Google Maps spinner keyframe ───────────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Mobile: full-width buttons ─────────────────────────── */
+@media (max-width: 480px) {
+  .eco-btn-primary, .eco-btn-outline { width: 100%; justify-content: center; font-size: 14px; }
+}
+
+/* ── Tailwind base overrides ────────────────────────────── */
+@layer base {
+  a      { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+}
